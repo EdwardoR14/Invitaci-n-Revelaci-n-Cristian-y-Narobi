@@ -500,7 +500,7 @@ const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Satur
 const f = C.fecha, p2 = n => String(n).padStart(2, "0");
 const textos = () => {
   const en = lang === "en", h12 = f.getHours() % 12 || 12;
-  const hora = en ? `${h12}:${p2(f.getMinutes())} ${f.getHours() < 12 ? "AM" : "PM"}` : `${p2(f.getHours())}:${p2(f.getMinutes())} HRS`;
+  const hora = `${h12}:${p2(f.getMinutes())} ${f.getHours() < 12 ? "AM" : "PM"}`;
   const dia = (en ? days : dias)[f.getDay()], mes = (en ? months : meses)[f.getMonth()];
   return {
     ...C,
