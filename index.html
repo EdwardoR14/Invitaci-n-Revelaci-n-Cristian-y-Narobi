@@ -155,6 +155,7 @@ input:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparen
 .seg span{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #ddd0bd;border-radius:999px;background:#fff;font:500 13px Montserrat,sans-serif;cursor:pointer;text-align:center;padding:4px 8px}
 .seg input:checked+span{background:#8e6a4c;color:#fff;border-color:#8e6a4c}
 #err{color:#b0485f;font:500 13px Montserrat,sans-serif;min-height:20px;margin:0 0 6px}
+#ok{color:#5f7d55;font:600 14px Montserrat,sans-serif;margin:0 0 10px;text-align:center}#ok:empty{display:none}
 .note{font:400 12px Montserrat,sans-serif;color:var(--soft);text-align:center;margin-top:10px}
 
 /* ---------- CIERRE ---------- */
@@ -451,6 +452,7 @@ input:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparen
     <div class="seg"><label><input type="radio" name="ap" id="apN" value="Team Niña"><span>Niña</span></label><label><input type="radio" name="ap" id="apO" value="Team Niño"><span>Niño</span></label><label><input type="radio" name="ap" id="apR" value="Me reservo" checked><span>Me reservo</span></label></div></div>
    <div class="f"><label for="msg">Mensaje para los papitos</label><textarea id="msg" placeholder="Escribe aquí tus buenos deseos"></textarea></div>
    <p id="err" role="alert"></p>
+   <p id="ok" role="status"></p>
    <a class="btn dark" id="send" href="#" target="_blank" rel="noopener">Confirmar asistencia</a>
    <div class="note" id="nota"></div>
   </form>
@@ -492,6 +494,8 @@ const C = {
 /* =============================================== */
 
 const $ = id => document.getElementById(id);
+// En el dominio propio la página puede guardar en la hoja por detrás y abrir WhatsApp de una vez.
+const propio = location.protocol === "https:" && !/claude\.ai$|claudeusercontent\.com$/.test(location.hostname);
 let lang = "es";
 const T = (es, en) => lang === "en" ? en : es;
 const meses = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -652,26 +656,33 @@ if (!/claude\.ai$|claudeusercontent\.com$/.test(location.hostname) && location.p
 /* Confirmación por WhatsApp */
 calendario();
 const val = n => (document.querySelector(`input[name=${n}]:checked`) || {}).value || "";
+let datos;
 function actualizarWA() {
   const EN = { "Sí asistiré": "Yes, I'll be there", "No podré asistir": "I can't make it", "Team Niña": "Team Girl", "Team Niño": "Team Boy", "Me reservo": "Keeping it secret" };
   const tr = v => lang === "en" ? (EN[v] || v) : v, si = val("asis") === "Sí asistiré", ms = $("msg").value.trim();
   const m = T(`¡Hola ${C.padres}! 🎈\nSoy ${$("nom").value.trim()}.\nTeléfono: ${$("tel").value.trim()}\nAsistencia: ${val("asis")}`, `Hi ${C.padres}! 🎈\nI'm ${$("nom").value.trim()}.\nPhone: ${$("tel").value.trim()}\nAttendance: ${tr(val("asis"))}`) +
     (si ? T(` (${$("cant").value || 1} persona/s)`, ` (${$("cant").value || 1} guest/s)`) : "") +
     T(`\nMi apuesta: ${val("ap")}`, `\nMy bet: ${tr(val("ap"))}`) + (ms ? T(`\nMensaje: ${ms}`, `\nMessage: ${ms}`) : "");
-  if (C.registro) {
+  datos = new URLSearchParams({ nombre: $("nom").value.trim(), tel: $("tel").value.trim(), asis: val("asis"), personas: $("cant").value || 1, apuesta: val("ap"), msg: $("msg").value.trim(), lang });
+  if (C.registro && !propio) {
     const q = new URLSearchParams({ nombre: $("nom").value.trim(), tel: $("tel").value.trim(), asis: val("asis"), personas: $("cant").value || 1, apuesta: val("ap"), msg: $("msg").value.trim(), lang });
     $("send").href = `${C.registro}?${q}`;
   } else {
     $("send").href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(m)}`;
   }
 }
-const nota = () => $("nota").textContent = C.registro ? T("Tu confirmación quedará registrada y podrás avisar también por WhatsApp.", "Your RSVP will be saved, and you can also let us know on WhatsApp.") : T("Se abrirá WhatsApp con tu confirmación lista para enviar.", "WhatsApp will open with your RSVP ready to send.");
+const nota = () => $("nota").textContent = C.registro && propio ? T("Se guardará tu confirmación y se abrirá WhatsApp con el mensaje listo.", "Your RSVP will be saved and WhatsApp will open with the message ready.") : C.registro ? T("Tu confirmación quedará registrada y podrás avisar también por WhatsApp.", "Your RSVP will be saved, and you can also let us know on WhatsApp.") : T("Se abrirá WhatsApp con tu confirmación lista para enviar.", "WhatsApp will open with your RSVP ready to send.");
 nota();
-$("f").addEventListener("input", () => { actualizarWA(); $("err").textContent = ""; });
+$("f").addEventListener("input", () => { actualizarWA(); $("err").textContent = ""; $("ok").textContent = ""; });
 $("f").addEventListener("submit", e => e.preventDefault());
 $("send").addEventListener("click", e => {
   if (!$("nom").value.trim()) { e.preventDefault(); $("err").textContent = T("Escribe tu nombre para confirmar.", "Please type your name to confirm."); $("nom").focus(); return; }
-  if ($("tel").value.replace(/\D/g, "").length < 7) { e.preventDefault(); $("err").textContent = T("Escribe tu número de teléfono para confirmar.", "Please type your phone number to confirm."); $("tel").focus(); }
+  if ($("tel").value.replace(/\D/g, "").length < 7) { e.preventDefault(); $("err").textContent = T("Escribe tu número de teléfono para confirmar.", "Please type your phone number to confirm."); $("tel").focus(); return; }
+  if (C.registro && propio) {
+    // Guarda en la hoja por detrás; el enlace abre WhatsApp con el mensaje listo.
+    try { fetch(`${C.registro}?${datos}`, { mode: "no-cors", keepalive: true }).catch(() => {}); } catch (x) {}
+    $("ok").textContent = T("¡Gracias! Tu confirmación quedó registrada. Solo toca Enviar en WhatsApp.", "Thank you! Your RSVP has been saved. Just tap Send in WhatsApp.");
+  }
 });
 actualizarWA();
 const prev = store.get("gr_team"); if (prev === "nina" || prev === "nino") elegir(prev, false);
