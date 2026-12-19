@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitación revelación de sexo</title>
+<meta name="claude:search" content="Invitación digital animada para una fiesta de revelación de sexo del bebé. Se abre como un sobre de papel con lazo rosa y azul y sello dorado de osito; luego muestra la tarjeta, la votación Team Niña o Team Niño, cuenta regresiva, el lugar y la confirmación de asistencia por WhatsApp. Estilo pastel acuarela con música de cajita musical. También llamada gender reveal o baby reveal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Parisienne&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f8f3ec;--paper2:#efe4d6;--ink:#5a4434;--soft:#9a8270;--pink:#d9aaa2;--pinkd:#b4766c;--blue:#a9bfcb;--blued:#6c8c9f;--gold:#c9a467;--nude:#e8d5bb;--line:#d3c3ad}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ebe1d3;color:var(--ink);font:16px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+body.locked{overflow:hidden;height:100vh}
+.script{font-family:Parisienne,cursive;font-weight:400}
+.cap{font:600 11px/1.4 Montserrat,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.sans{font-family:Montserrat,system-ui,sans-serif}
+main{max-width:460px;margin:0 auto;background:var(--paper);box-shadow:0 0 60px rgba(90,70,50,.15);overflow:hidden;position:relative}
+section{padding:64px 26px;text-align:center;position:relative}
+h2{font-weight:500;font-size:44px;line-height:1.05;margin:6px 0 0}
+h2 .script{display:block;font-size:34px;color:var(--soft);margin-top:4px}
+p{margin:14px auto;max-width:34ch;font-size:19px}
+svg{display:block}
+.pink{color:var(--pinkd)}.blue{color:var(--blued)}
+
+/* ---------- SOBRE / PORTADA ---------- */
+#cover{position:fixed;inset:0;z-index:50;perspective:1600px;display:flex;justify-content:center;background:#ebe1d3}
+#cover .wrap{position:relative;width:100%;max-width:460px;height:100%}
+.door{position:absolute;top:0;bottom:0;width:50%;background:
+ radial-gradient(circle at 30% 20%,rgba(255,255,255,.6),transparent 60%),
+ repeating-linear-gradient(90deg,rgba(150,120,90,.025) 0 2px,transparent 2px 5px),#f4ede0;
+ transition:transform 1.6s cubic-bezier(.6,.05,.25,1),box-shadow 1.6s;transform-style:preserve-3d;backface-visibility:hidden;overflow:hidden}
+.door.l{left:0;transform-origin:left center;box-shadow:inset -1px 0 0 #ddd0bc,6px 0 14px rgba(90,70,50,.18);z-index:2}
+.door.r{right:0;transform-origin:right center;box-shadow:inset 1px 0 0 #ddd0bc}
+.door::after{content:"";position:absolute;inset:10px;border:1px solid rgba(200,162,90,.35);pointer-events:none}
+.door.l::after{right:-2px}.door.r::after{left:-2px}
+.door svg.art{position:absolute;inset:0;width:100%;height:100%;color:#b39376}
+.door.r svg.art{transform:scaleX(-1)}
+.ribbon{position:absolute;top:52%;height:34px;margin-top:-17px;width:100%}
+.door.l .ribbon{background:linear-gradient(#f1e0bd,#d9bb84 45%,#c39f62 55%,#e2c993);box-shadow:0 2px 4px rgba(120,90,40,.25)}
+.door.r .ribbon{background:linear-gradient(#f1e0bd,#d9bb84 45%,#c39f62 55%,#e2c993);box-shadow:0 2px 4px rgba(120,90,40,.25)}
+.ribbon::before{content:"";position:absolute;inset:6px 0;border-block:1px dashed rgba(255,255,255,.5)}
+.intro{position:absolute;left:0;right:0;top:7%;text-align:center;z-index:4;transition:opacity .6s}
+.intro .script{font-size:46px;color:#8e6a4c;display:block;line-height:1}
+#seal{position:absolute;left:50%;top:52%;width:118px;height:118px;margin:-59px 0 0 -59px;z-index:5;border:0;background:none;padding:0;cursor:pointer;transition:transform .9s ease,opacity .9s;filter:drop-shadow(0 5px 8px rgba(110,80,30,.35))}
+#seal:focus-visible,.btn:focus-visible,.team button:focus-visible,.seg label:focus-within{outline:3px solid var(--blued);outline-offset:3px;border-radius:999px}
+#openBtn{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);z-index:5;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.85);border:1px solid #e2d6c3;border-radius:999px;padding:12px 22px;font:600 11px Montserrat,sans-serif;letter-spacing:.2em;color:var(--ink);cursor:pointer;transition:opacity .5s;min-height:44px;white-space:nowrap}
+#openBtn i{width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:linear-gradient(#f1e0c4,#c9a467);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+#cover.open .door.l{transform:rotateY(-108deg);box-shadow:none}
+#cover.open .door.r{transform:rotateY(108deg)}
+#cover.open #seal{transform:scale(1.4);opacity:0}
+#cover.open .intro,#cover.open #openBtn{opacity:0}
+#cover.gone{opacity:0;transition:opacity .6s;pointer-events:none}
+
+/* ---------- IDIOMA ---------- */
+#langAsk{position:absolute;left:50%;top:calc(7% + 92px);transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:8px;background:#8e6a4c;color:#fff;border:0;border-radius:999px;padding:10px 18px;font:500 13px Montserrat,sans-serif;cursor:pointer;min-height:44px;white-space:nowrap;box-shadow:0 4px 12px rgba(90,60,30,.25);transition:opacity .5s}
+#langAsk b{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#cover.open #langAsk{opacity:0}
+#langFix{position:fixed;top:14px;left:max(14px,calc(50% - 216px));z-index:40;border:1px solid #e2d6c3;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:999px;padding:0 16px;min-height:44px;font:600 10px Montserrat,sans-serif;letter-spacing:.18em;color:var(--ink);cursor:pointer;opacity:0;transition:opacity .6s}
+#langFix.show{opacity:1}
+#langAsk:focus-visible,#langFix:focus-visible,#music:focus-visible{outline:3px solid var(--blued);outline-offset:3px}
+
+/* ---------- MÚSICA ---------- */
+#music{position:fixed;top:14px;right:max(14px,calc(50% - 216px));z-index:40;display:flex;align-items:center;gap:8px;border:1px solid #e2d6c3;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:999px;padding:6px 14px 6px 6px;font:600 10px Montserrat,sans-serif;letter-spacing:.18em;color:var(--ink);cursor:pointer;min-height:44px;opacity:0;transition:opacity .6s}
+#music.show{opacity:1}
+#music b{width:30px;height:30px;border-radius:50%;background:#8e6a4c;display:flex;gap:2px;align-items:center;justify-content:center}
+#music b span{width:2px;height:12px;background:#fff;border-radius:2px;transform-origin:center}
+#music.on b span{animation:eq .9s ease-in-out infinite}
+#music b span:nth-child(2){animation-delay:.2s}#music b span:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{transform:scaleY(.35)}}
+
+/* ---------- TARJETA ---------- */
+#card{padding-top:70px;background:linear-gradient(#efe3d2,var(--paper))}
+.hero{width:min(250px,64vw);margin:0 auto 26px;animation:float 6s ease-in-out infinite}
+.cardbox{position:relative;isolation:isolate;background:#fbf8f1;padding:14px;box-shadow:0 14px 30px rgba(90,70,50,.18);
+}
+.cardbox::before{content:"";position:absolute;inset:-6px;z-index:-1;background:radial-gradient(circle at 6px 6px,#fbf8f1 5px,transparent 5.5px) 0 0/12px 12px;}
+.cardbox>div{border:1px solid #d8c09a;outline:1px solid #ecdcc4;outline-offset:-6px;padding:34px 18px 30px}
+.cardbox .q{font-size:clamp(36px,10.5vw,50px);line-height:1.1;margin:8px 0 4px;white-space:nowrap}
+.cardbox .q small{font-size:26px;color:var(--soft)}
+.names{font-size:34px;font-weight:600;margin:0}
+.date{font:500 26px/1 Montserrat,sans-serif;letter-spacing:.14em;margin:22px 0 6px}
+.place{font-size:34px;color:var(--soft);margin-top:14px;line-height:1.1}
+
+/* ---------- HOLA ---------- */
+.hola{font-size:48px;color:#a98463;line-height:1}
+.line{position:relative;height:190px;margin:26px -26px 6px}
+.line svg{width:100%;height:100%}
+.polaroid{position:absolute;left:33%;top:22px;width:min(130px,31vw);transform:translateX(-50%) rotate(-4deg);background:#fff;padding:8px 8px 26px;box-shadow:0 8px 18px rgba(80,60,40,.2)}
+.polaroid .us{aspect-ratio:1;background:#1d1b1b;overflow:hidden}.polaroid img{width:100%;height:100%;object-fit:cover;display:block}
+.polaroid.p2{left:67%;top:30px;transform:translateX(-50%) rotate(4deg)}
+.polaroid::before{content:"";position:absolute;left:50%;top:-12px;width:7px;height:20px;margin-left:-3px;background:#d6b48a;border-radius:2px}
+.polaroid em{position:absolute;bottom:5px;left:0;right:0;font:400 18px Parisienne,cursive;color:#7b6c62;font-style:normal}
+.lead2{font-size:30px;color:var(--pinkd);line-height:1.2;margin-top:18px}
+
+/* ---------- TEAMS ---------- */
+#teams{background:linear-gradient(var(--paper),#f3eadf)}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.team .col{display:flex;flex-direction:column;align-items:center}
+.cluster{width:100%;max-width:150px;height:190px;position:relative}
+.cluster svg{width:100%;height:100%;transition:transform .4s}
+.tag{background:#fff;padding:6px 14px 4px;box-shadow:0 3px 8px rgba(0,0,0,.08);margin-top:-6px;line-height:1}
+.tag .script{font-size:26px}
+.team button{margin-top:16px;width:100%;min-height:48px;border-radius:999px;border:1px solid #c9bcac;background:#fffdf8;color:var(--ink);font:400 24px Parisienne,cursive;cursor:pointer;transition:background .3s,color .3s,transform .2s}
+.team button:active{transform:scale(.97)}
+.team button[aria-pressed=true].tn{background:var(--pink);color:#fff;border-color:var(--pink)}
+.team button[aria-pressed=true].to{background:var(--blue);color:#fff;border-color:var(--blue)}
+#teamMsg{min-height:30px;font-size:19px;margin:16px auto 0}
+.gift{background:#fff;border:1px solid #eadfce;border-radius:14px;padding:16px 18px;margin-top:14px;transition:box-shadow .3s,border-color .3s}
+.gift h3{margin:0;font:400 30px Parisienne,cursive;font-weight:400}
+.gift p{margin:4px auto 0;font-size:17px}
+.gift.hl{border-color:currentColor;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.flyer{position:fixed;z-index:30;width:44px;pointer-events:none;animation:fly 3.6s cubic-bezier(.3,.1,.5,1) forwards}
+@keyframes fly{0%{transform:translate(0,0) rotate(0)}30%{transform:translate(-14px,-30vh) rotate(-6deg)}70%{transform:translate(12px,-70vh) rotate(5deg)}100%{transform:translate(-6px,-110vh) rotate(-3deg);opacity:.9}}
+.conf{position:fixed;top:-12px;z-index:31;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* ---------- FECHA ---------- */
+#fecha .hab{width:150px;margin:18px auto 0;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(2deg)}}
+.dcard{display:inline-block;background:#fff;padding:12px 30px 14px;box-shadow:0 8px 20px rgba(80,60,40,.12);transform:rotate(-2deg);margin-top:-6px}
+.dcard .n{font-size:70px;line-height:.9;font-weight:500}
+.dcard .script{font-size:30px;display:block;line-height:1}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 26px}
+.cd div{background:#fff;border-top:3px solid var(--pink);border-radius:6px;padding:10px 0 8px;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.cd div:nth-child(even){border-color:var(--blue)}
+.cd b{display:block;font:500 30px/1 "Cormorant Garamond",serif}
+.cd span{font:600 10px Montserrat,sans-serif;letter-spacing:.16em;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;border:1px solid #cdbfae;background:#fff;color:var(--ink);font:600 11px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn.dark{background:#8e6a4c;color:#fff;border-color:#8e6a4c;width:100%}
+
+/* ---------- LUGAR ---------- */
+#lugar{background:#f3eadf}
+#lugar svg.venue{width:100%;margin:18px 0 6px}
+.vname{font-size:34px;font-weight:600;margin:0}
+.mapc{display:block;position:relative;border-radius:16px;overflow:hidden;border:1px solid #ddd0bd;box-shadow:0 8px 22px rgba(80,60,40,.12);margin:0 0 16px}
+.mapc svg{width:100%;height:auto;aspect-ratio:400/230}
+.mapl{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);font-size:12px;font-weight:600;padding:8px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.mapc:focus-visible{outline:3px solid var(--blued);outline-offset:3px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.btns .btn{flex:1 1 140px}
+
+/* ---------- RSVP ---------- */
+form{text-align:left;margin-top:26px}
+.f{margin-bottom:18px}
+.f>label,.f>.lb{display:block;font:600 10px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+input[type=text],input[type=number],textarea{width:100%;font:16px Montserrat,sans-serif;color:var(--ink);background:#fff;border:1px solid #ddd0bd;border-radius:10px;padding:12px 14px;min-height:46px}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1 1 0;position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #ddd0bd;border-radius:999px;background:#fff;font:500 13px Montserrat,sans-serif;cursor:pointer;text-align:center;padding:4px 8px}
+.seg input:checked+span{background:#8e6a4c;color:#fff;border-color:#8e6a4c}
+#err{color:#b0485f;font:500 13px Montserrat,sans-serif;min-height:20px;margin:0 0 6px}
+.note{font:400 12px Montserrat,sans-serif;color:var(--soft);text-align:center;margin-top:10px}
+
+/* ---------- CIERRE ---------- */
+#fin{padding:110px 26px 80px;background:
+ radial-gradient(60% 40% at 20% 30%,rgba(226,200,165,.6),transparent 70%),
+ radial-gradient(55% 45% at 80% 45%,rgba(200,214,222,.6),transparent 70%),
+ radial-gradient(60% 40% at 45% 75%,rgba(232,196,186,.55),transparent 70%),
+ radial-gradient(50% 35% at 70% 85%,rgba(236,220,196,.7),transparent 70%),#f6efe6}
+#fin h2{font-size:46px}
+#fin .script{font-size:40px;color:#a98463}
+.sample{font:400 12px Montserrat,sans-serif;color:var(--soft);padding:14px;text-align:center;background:#f6efe6}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="locked">
+
+<!-- Símbolos SVG reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="bear" viewBox="0 0 100 120">
+   <g fill="var(--bf,none)" stroke="var(--bs,currentColor)" stroke-width="1.6" stroke-linejoin="round">
+    <circle cx="31" cy="22" r="9"/><circle cx="69" cy="22" r="9"/>
+    <ellipse cx="28" cy="76" rx="7" ry="12" transform="rotate(28 28 76)"/><ellipse cx="72" cy="76" rx="7" ry="12" transform="rotate(-28 72 76)"/>
+    <ellipse cx="50" cy="86" rx="22" ry="24"/>
+    <ellipse cx="35" cy="107" rx="11" ry="8"/><ellipse cx="65" cy="107" rx="11" ry="8"/>
+    <circle cx="50" cy="40" r="22"/>
+   </g>
+   <g fill="var(--bi,none)" stroke="var(--bs,currentColor)" stroke-width="1.3">
+    <circle cx="31" cy="22" r="4.5"/><circle cx="69" cy="22" r="4.5"/>
+    <ellipse cx="50" cy="48" rx="9.5" ry="7"/><ellipse cx="50" cy="90" rx="12" ry="13"/>
+   </g>
+   <g fill="var(--bs,currentColor)"><circle cx="42" cy="37" r="1.9"/><circle cx="58" cy="37" r="1.9"/><ellipse cx="50" cy="45" rx="3.2" ry="2.2"/></g>
+   <path d="M50 62l-9-6v12zM50 62l9-6v12z" fill="var(--bw,none)" stroke="var(--bs,currentColor)" stroke-width="1.2"/>
+  </symbol>
+  <symbol id="bal" viewBox="0 0 40 62">
+   <path d="M20 2C9 2 2 11 2 21c0 12 10 20 18 22 8-2 18-10 18-22C38 11 31 2 20 2z" fill="var(--bf,none)" stroke="var(--bs,currentColor)" stroke-width="1.4"/>
+   <path d="M17.5 43l2.5 3.5 2.5-3.5z" fill="var(--bs,currentColor)"/>
+   <ellipse cx="13" cy="14" rx="3.5" ry="6" fill="#fff" opacity="var(--hl,0)" transform="rotate(25 13 14)"/>
+  </symbol>
+  <symbol id="cloud" viewBox="0 0 60 30"><path d="M12 26h38a8 8 0 0 0 0-16 12 12 0 0 0-22-4A9 9 0 0 0 12 26z" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="star" viewBox="0 0 20 20"><path d="M10 1l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="none" stroke="currentColor" stroke-width="1"/></symbol>
+  <radialGradient id="gold" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#f6e2a6"/><stop offset=".45" stop-color="#d7b36a"/><stop offset=".8" stop-color="#b28940"/><stop offset="1" stop-color="#8f6a2c"/></radialGradient>
+  <radialGradient id="pinkB" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f8e6e1"/><stop offset=".6" stop-color="#dcb0a7"/><stop offset="1" stop-color="#b98378"/></radialGradient>
+  <radialGradient id="blueB" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#eef3f6"/><stop offset=".6" stop-color="#b2c5d0"/><stop offset="1" stop-color="#7f9cad"/></radialGradient>
+  <radialGradient id="creamB" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffaf2"/><stop offset=".7" stop-color="#efe2cf"/><stop offset="1" stop-color="#d7c1a3"/></radialGradient>
+  <radialGradient id="nudeB" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#fbf1e3"/><stop offset=".55" stop-color="#ecd9bd"/><stop offset="1" stop-color="#cdb08a"/></radialGradient>
+  <radialGradient id="latteB" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#f1dfc0"/><stop offset=".6" stop-color="#d7b98c"/><stop offset="1" stop-color="#b3925f"/></radialGradient>
+  <radialGradient id="greyB" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#dfe3e6"/><stop offset="1" stop-color="#aab3b9"/></radialGradient>
+  <radialGradient id="fur" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#c99a6a"/><stop offset=".7" stop-color="#ad7d4f"/><stop offset="1" stop-color="#8a5f38"/></radialGradient>
+  <linearGradient id="satin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0dcae"/><stop offset=".5" stop-color="#c9a467"/><stop offset="1" stop-color="#a7813f"/></linearGradient>
+  <filter id="fuzz" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter>
+ </defs>
+</svg>
+
+<!-- ================= SOBRE ================= -->
+<div id="cover" aria-label="Sobre de invitación">
+ <div class="wrap">
+  <div class="intro"><div class="cap">Una invitación</div><span class="script">para ti</span></div>
+  <div class="door l">
+   <svg class="art" viewBox="0 0 230 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M40 150a22 22 0 1 0 18-30 17 17 0 1 1-18 30z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <use href="#cloud" x="70" y="170" width="56" height="28"/><use href="#cloud" x="140" y="120" width="46" height="23"/>
+    <use href="#star" x="100" y="110" width="12" height="12"/><use href="#star" x="30" y="215" width="9" height="9"/><use href="#star" x="175" y="190" width="10" height="10"/>
+    <use href="#cloud" x="18" y="520" width="48" height="24"/><use href="#star" x="170" y="530" width="10" height="10"/>
+    <g opacity=".95">
+     <path d="M84 612L72 542M90 612L104 538M87 612L88 520" stroke="currentColor" stroke-width=".9" fill="none"/>
+     <use href="#bal" x="54" y="488" width="34" height="54"/><use href="#bal" x="90" y="484" width="34" height="54"/><use href="#bal" x="70" y="462" width="34" height="54"/>
+     <use href="#bear" x="46" y="600" width="90" height="108"/>
+    </g>
+    <use href="#star" x="160" y="660" width="9" height="9"/><use href="#star" x="20" y="700" width="8" height="8"/>
+   </svg>
+   <div class="ribbon"></div>
+  </div>
+  <div class="door r">
+   <svg class="art" viewBox="0 0 230 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M40 150a22 22 0 1 0 18-30 17 17 0 1 1-18 30z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <use href="#cloud" x="70" y="185" width="50" height="25"/><use href="#cloud" x="150" y="140" width="42" height="21"/>
+    <use href="#star" x="110" y="120" width="10" height="10"/><use href="#star" x="185" y="230" width="9" height="9"/>
+    <use href="#cloud" x="150" y="560" width="46" height="23"/><use href="#star" x="40" y="540" width="10" height="10"/>
+    <g>
+     <path d="M120 620L106 548M126 620L140 552" stroke="currentColor" stroke-width=".9" fill="none"/>
+     <use href="#bal" x="88" y="494" width="34" height="54"/><use href="#bal" x="124" y="498" width="34" height="54"/>
+     <use href="#bear" x="78" y="610" width="88" height="105"/>
+    </g>
+    <use href="#star" x="30" y="690" width="9" height="9"/>
+   </svg>
+   <div class="ribbon"></div>
+  </div>
+  <button id="seal" aria-label="Abrir invitación">
+   <svg viewBox="0 0 120 120">
+    <path d="M60 4c9 0 12 5 19 7s13 1 17 8 2 12 6 18 9 9 9 17-5 11-6 18 2 12-4 18-12 4-18 7-9 9-19 9-12-5-19-7-13-1-17-8-2-12-6-18S3 68 3 60s5-11 6-18-2-12 4-18 12-4 18-7S51 4 60 4z" fill="url(#gold)"/>
+    <circle cx="60" cy="60" r="38" fill="none" stroke="#8f6a2c" stroke-opacity=".45" stroke-width="2"/>
+    <circle cx="60" cy="60" r="35" fill="none" stroke="#fff3cf" stroke-opacity=".45" stroke-width="1"/>
+    <g fill="#c9a25c" stroke="#8a6427" stroke-opacity=".55" stroke-width="1.4">
+     <circle cx="41" cy="42" r="8"/><circle cx="79" cy="42" r="8"/><circle cx="60" cy="62" r="22"/>
+    </g>
+    <g fill="#b8914c" stroke="#8a6427" stroke-opacity=".5" stroke-width="1">
+     <ellipse cx="60" cy="70" rx="9" ry="7"/></g>
+    <g fill="#6f4e1d"><circle cx="52" cy="58" r="2.2"/><circle cx="68" cy="58" r="2.2"/><ellipse cx="60" cy="67" rx="3.3" ry="2.3"/></g>
+    <path d="M56 73q4 3 8 0" fill="none" stroke="#6f4e1d" stroke-width="1.2" stroke-linecap="round"/>
+   </svg>
+  </button>
+  <button id="langAsk" type="button" lang="en">Do you speak English? <b>Tap here</b></button>
+  <button id="openBtn" type="button"><i></i>TOCA PARA ABRIR</button>
+ </div>
+</div>
+
+<button id="langFix" type="button">ENGLISH</button>
+<button id="music" type="button" aria-pressed="false"><b><span></span><span></span><span></span></b>MÚSICA</button>
+
+<main>
+ <!-- ================= TARJETA ================= -->
+ <section id="card">
+  <svg class="hero" viewBox="0 0 260 540" role="img" aria-label="Osito colgado de globos con el globo Oh Baby">
+   <path d="M130 212v30" stroke="#c9b08c" stroke-width="2"/>
+   <circle cx="130" cy="108" r="102" fill="url(#nudeB)"/>
+   <ellipse cx="88" cy="58" rx="26" ry="40" fill="#fff" opacity=".35" transform="rotate(35 88 58)"/>
+   <ellipse cx="190" cy="150" rx="10" ry="22" fill="#fff" opacity=".18" transform="rotate(30 190 150)"/>
+   <g font-family="Parisienne,cursive" fill="#5a3b26" transform="rotate(-10 130 108)"><text x="72" y="100" font-size="54">Oh</text><text x="102" y="150" font-size="58">Baby</text></g>
+   <g>
+    <circle cx="96" cy="236" r="27" fill="url(#creamB)"/><circle cx="186" cy="238" r="24" fill="url(#greyB)"/>
+    <circle cx="142" cy="230" r="30" fill="url(#latteB)"/>
+    <circle cx="104" cy="282" r="28" fill="url(#nudeB)"/><circle cx="166" cy="282" r="28" fill="url(#creamB)"/>
+    <circle cx="80" cy="268" r="16" fill="url(#latteB)"/>
+   </g>
+   <g filter="url(#fuzz)">
+    <ellipse cx="160" cy="330" rx="12" ry="40" fill="url(#fur)" transform="rotate(8 160 330)"/>
+    <circle cx="158" cy="294" r="12" fill="#b98a5c"/>
+    <ellipse cx="190" cy="448" rx="15" ry="34" fill="url(#fur)" transform="rotate(-38 190 448)"/>
+    <ellipse cx="146" cy="420" rx="42" ry="52" fill="url(#fur)" transform="rotate(-22 146 420)"/>
+    <ellipse cx="150" cy="486" rx="16" ry="34" fill="url(#fur)" transform="rotate(-6 150 486)"/>
+    <ellipse cx="100" cy="430" rx="12" ry="32" fill="url(#fur)" transform="rotate(34 100 430)"/>
+    <circle cx="86" cy="334" r="14" fill="url(#fur)"/><circle cx="140" cy="324" r="14" fill="url(#fur)"/>
+    <circle cx="86" cy="334" r="7" fill="#d7b088"/><circle cx="140" cy="324" r="7" fill="#d7b088"/>
+    <circle cx="114" cy="360" r="38" fill="url(#fur)"/>
+    <ellipse cx="104" cy="374" rx="16" ry="12" fill="#ddb98f"/>
+   </g>
+   <ellipse cx="102" cy="368" rx="5" ry="3.6" fill="#3a2516"/>
+   <path d="M102 372v5M96 380q6 4 12 0" stroke="#3a2516" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+   <circle cx="94" cy="352" r="3.4" fill="#2b1a0f"/><circle cx="118" cy="350" r="3.4" fill="#2b1a0f"/>
+   <circle cx="95" cy="351" r="1" fill="#fff"/><circle cx="119" cy="349" r="1" fill="#fff"/>
+   <g fill="url(#satin)" stroke="#a7813f" stroke-width=".8">
+    <path d="M128 392c-14-14-34-10-30 4 4 12 22 6 30-4z"/><path d="M128 392c8-16 30-18 30-4 0 12-20 12-30 4z"/>
+    <path d="M126 394l-14 30 8-3 4 8 6-32z"/><path d="M130 394l12 28 3-8 7 3-18-24z"/>
+    <circle cx="128" cy="393" r="5"/>
+   </g>
+   <g>
+    <circle cx="72" cy="498" r="20" fill="url(#greyB)"/>
+    <circle cx="100" cy="500" r="32" fill="url(#creamB)"/><circle cx="200" cy="498" r="30" fill="url(#nudeB)"/>
+    <circle cx="150" cy="506" r="33" fill="url(#latteB)"/>
+    <circle cx="214" cy="470" r="18" fill="url(#greyB)"/>
+    <circle cx="122" cy="528" r="22" fill="url(#nudeB)"/><circle cx="182" cy="530" r="22" fill="url(#creamB)"/>
+   </g>
+  </svg>
+  <div class="cardbox rv"><div>
+   <svg viewBox="0 0 100 110" width="64" style="margin:0 auto" aria-hidden="true">
+    <path d="M42 54L34 26M50 54V18M58 54L66 26" stroke="#c8a25a" stroke-width=".8"/>
+    <use href="#bal" x="20" y="4" width="26" height="40" style="--bf:url(#gold);--bs:#b28940;--hl:.5"/>
+    <use href="#bal" x="54" y="4" width="26" height="40" style="--bf:url(#gold);--bs:#b28940;--hl:.5"/>
+    <use href="#bal" x="37" y="-6" width="26" height="40" style="--bf:url(#gold);--bs:#b28940;--hl:.5"/>
+    <use href="#bear" x="28" y="50" width="44" height="54" style="--bf:#b8875a;--bi:#e2c39c;--bs:#7a5434;--bw:#c9a467"/>
+   </svg>
+   <div class="cap" style="margin-top:12px">Revelación de sexo</div>
+   <div class="q"><span class="script blue">¿Niño</span> <small class="script">o</small> <span class="script pink">Niña?</span></div>
+   <p class="names" data-c="padres"></p>
+   <div class="date" data-c="fechaCorta"></div>
+   <div class="cap" data-c="diaHora"></div>
+   <div class="place script" data-c="zona"></div>
+   <div class="cap" data-c="lugar" style="margin-top:4px"></div>
+  </div></div>
+ </section>
+
+ <!-- ================= HOLA ================= -->
+ <section id="hola">
+  <div class="hola script rv">¡Hola! Soy yo</div>
+  <div class="cap rv" style="margin-top:26px">Mi primera película</div>
+  <h2 class="rv">Así voy<span class="script">creciendo</span></h2>
+  <div class="line rv" aria-hidden="true">
+   <svg viewBox="0 0 460 190" preserveAspectRatio="none">
+    <path d="M-5 30Q230 70 465 30" fill="none" stroke="#a89584" stroke-width="1.2"/>
+    <g transform="translate(40 34) rotate(6)"><path d="M0 4l14-6 6 6 6-6 14 6-4 12-7-2v34H5V14l-7 2z" fill="#e8c6be" stroke="#b98a80"/><rect x="17" y="-6" width="5" height="12" fill="#d6b48a"/></g>
+    <g transform="translate(372 36) rotate(-6)"><path d="M0 4l14-6 6 6 6-6 14 6-4 12-7-2v34H5V14l-7 2z" fill="#cad7df" stroke="#8aa2b1"/><rect x="17" y="-6" width="5" height="12" fill="#d6b48a"/></g>
+   </svg>
+   <div class="polaroid p1"><div class="us"><img src="eco1.jpg" alt="Ecografía del bebé" width="480" height="480"></div><em>¡Hola!</em></div>
+   <div class="polaroid p2"><div class="us"><img src="eco2.jpg" alt="Ecografía del bebé, otra vista" width="480" height="480"></div><em>Ese soy yo</em></div>
+  </div>
+  <p class="rv">Queremos compartir esta hermosa espera contigo y que seas parte de uno de los momentos más especiales de nuestras vidas.</p>
+  <div class="lead2 script rv">¡Acompáñanos a descubrir la sorpresa!</div>
+ </section>
+
+ <!-- ================= TEAMS ================= -->
+ <section id="teams">
+  <div class="cap rv">Haz tu apuesta</div>
+  <h2 class="rv">¿Tú qué crees?</h2>
+  <div class="team rv">
+   <div class="col">
+    <div class="cluster" id="clN"></div>
+    <div class="tag"><span class="script pink">Niña</span><div class="cap" style="font-size:9px">Team</div></div>
+    <button type="button" class="tn" data-t="nina" aria-pressed="false">Team Niña</button>
+   </div>
+   <div class="col">
+    <div class="cluster" id="clO"></div>
+    <div class="tag"><span class="script blue">Niño</span><div class="cap" style="font-size:9px">Team</div></div>
+    <button type="button" class="to" data-t="nino" aria-pressed="false">Team Niño</button>
+   </div>
+  </div>
+  <p id="teamMsg" class="sans" style="font-size:14px;color:var(--soft)">Toca tu team y suelta tu globo.</p>
+  <div class="cap rv" style="margin-top:30px">Tu regalo, según tu apuesta</div>
+  <div class="gift rv" id="gN" style="color:var(--pinkd)"><h3>Team Niña</h3><p style="color:var(--ink)" data-c="regaloNina"></p></div>
+  <div class="gift rv" id="gO" style="color:var(--blued)"><h3>Team Niño</h3><p style="color:var(--ink)" data-c="regaloNino"></p></div>
+ </section>
+
+ <!-- ================= FECHA ================= -->
+ <section id="fecha">
+  <h2 class="rv">Ese día<span class="script">lo sabremos</span></h2>
+  <svg class="hab rv" viewBox="0 0 120 175" aria-hidden="true">
+   <defs><clipPath id="env"><path d="M60 8C20 8 4 42 14 74c7 22 31 36 38 52h16c7-16 31-30 38-52C116 42 100 8 60 8z"/></clipPath></defs>
+   <g clip-path="url(#env)">
+    <rect width="120" height="140" fill="#ead6ba"/>
+    <ellipse cx="60" cy="70" rx="44" ry="80" fill="#d9aaa2"/><ellipse cx="60" cy="70" rx="31" ry="80" fill="#f8ecdf"/>
+    <ellipse cx="60" cy="70" rx="18" ry="80" fill="#b2c5d0"/><ellipse cx="60" cy="70" rx="6" ry="80" fill="#f8ecdf"/>
+    <path d="M0 30Q60 45 120 30M0 82Q60 97 120 82" stroke="#e8d3bd" stroke-width="3" fill="none"/>
+    <ellipse cx="40" cy="38" rx="12" ry="20" fill="#fff" opacity=".35"/>
+   </g>
+   <path d="M53 126l-2 16M67 126l2 16" stroke="#9a7b5f" stroke-width="1.2"/>
+   <path d="M48 142h24l-3 18H51z" fill="#c9a274" stroke="#9a7b5f"/>
+   <path d="M49 148h22M50 154h20" stroke="#9a7b5f" stroke-width=".8"/>
+  </svg>
+  <div class="dcard rv"><div class="cap" data-c="diaSemana"></div><div class="n" data-c="dia"></div><span class="script" data-c="mesAnio"></span><div class="cap" data-c="hora"></div></div>
+  <div class="script rv" style="font-size:38px;color:var(--soft);margin-top:30px">Faltan</div>
+  <div class="cd rv" aria-live="polite"><div><b id="cdD">0</b><span>DÍAS</span></div><div><b id="cdH">0</b><span>HORAS</span></div><div><b id="cdM">0</b><span>MIN</span></div><div><b id="cdS">0</b><span>SEG</span></div></div>
+  <a class="btn rv" id="cal" target="_blank" rel="noopener">Guardar en mi calendario</a>
+ </section>
+
+ <!-- ================= LUGAR ================= -->
+ <section id="lugar">
+  <div class="cap rv">El lugar</div>
+  <h2 class="rv">Nos vemos<span class="script" data-c="enLugar"></span></h2>
+  <svg class="venue rv" viewBox="0 0 300 190" aria-label="Ilustración del lugar">
+   <ellipse cx="150" cy="168" rx="150" ry="26" fill="#cfdcb0"/>
+   <circle cx="34" cy="96" r="30" fill="#9db886"/><circle cx="56" cy="78" r="24" fill="#b2c99a"/><rect x="40" y="110" width="6" height="48" fill="#8b6b4e"/>
+   <circle cx="266" cy="92" r="30" fill="#9db886"/><circle cx="246" cy="76" r="22" fill="#b2c99a"/><rect x="256" y="108" width="6" height="50" fill="#8b6b4e"/>
+   <rect x="86" y="86" width="128" height="70" fill="#f6eee2" stroke="#cdbba3"/>
+   <path d="M76 90l74-40 74 40z" fill="#d68f74" stroke="#b9765e"/>
+   <path d="M86 90h128" stroke="#b9765e" stroke-width="3"/>
+   <rect x="136" y="112" width="28" height="44" rx="14" fill="#a7805f"/>
+   <rect x="98" y="104" width="22" height="22" fill="#cfe0ee" stroke="#a7805f"/><rect x="180" y="104" width="22" height="22" fill="#cfe0ee" stroke="#a7805f"/>
+   <g id="arch"></g>
+   <g fill="#fff" stroke="#d9cdbb"><ellipse cx="60" cy="168" rx="20" ry="6"/><ellipse cx="240" cy="170" rx="20" ry="6"/></g>
+   <path d="M44 168v10M76 168v10M224 170v10M256 170v10" stroke="#b49c80"/>
+   <circle cx="60" cy="160" r="5" fill="#d9aaa2"/><circle cx="240" cy="162" r="5" fill="#b2c5d0"/>
+  </svg>
+  <p class="vname rv" data-c="lugar"></p>
+  <div class="cap rv" data-c="direccion" style="margin:6px 0 22px"></div>
+  <a class="mapc rv" id="mapCard" target="_blank" rel="noopener" aria-label="Abrir la ubicación en Google Maps">
+   <svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="400" height="230" fill="#eef0e6"/>
+    <path d="M0 40C80 60 120 20 220 34s140 40 180 20V0H0z" fill="#dfe8d2"/>
+    <rect x="250" y="150" width="120" height="70" rx="10" fill="#d5e4c4"/>
+    <path d="M300 0c-20 60 10 110-30 230" stroke="#b9d3ea" stroke-width="14" fill="none"/>
+    <g stroke="#fff" stroke-linecap="round" fill="none">
+     <path d="M-10 120H410" stroke-width="16"/><path d="M140 -10V240" stroke-width="12"/>
+     <path d="M-10 190C90 170 170 200 260 176" stroke-width="9"/><path d="M40 -10C60 60 30 140 70 240" stroke-width="8"/>
+     <path d="M140 70H260M210 0V120M140 160H230" stroke-width="7"/>
+    </g>
+    <g stroke="#e9dfcd" stroke-width="1" fill="none"><path d="M-10 120H410M140 -10V240"/></g>
+    <g fill="#e3dccf"><rect x="160" y="84" width="16" height="12" rx="2"/><rect x="182" y="84" width="16" height="12" rx="2"/><rect x="160" y="136" width="16" height="12" rx="2"/><rect x="226" y="84" width="16" height="12" rx="2"/><rect x="90" y="134" width="16" height="12" rx="2"/></g>
+    <ellipse cx="200" cy="128" rx="18" ry="5" fill="#000" opacity=".15"/>
+    <path d="M200 126c-4-14-20-22-20-38a20 20 0 0 1 40 0c0 16-16 24-20 38z" fill="#d45a6e" stroke="#fff" stroke-width="2"/>
+    <circle cx="200" cy="88" r="7" fill="#fff"/>
+   </svg>
+   <span class="mapl sans">Ver en Google Maps</span>
+  </a>
+  <div class="btns rv"><a class="btn" id="maps" target="_blank" rel="noopener">Google Maps</a><a class="btn" id="waze" target="_blank" rel="noopener">Waze</a></div>
+ </section>
+
+ <!-- ================= RSVP ================= -->
+ <section id="rsvp">
+  <div class="cap rv">Confirmación</div>
+  <h2 class="rv">¿Vienes a<span class="script">descubrirlo?</span></h2>
+  <p class="rv sans" style="font-size:14px;color:var(--soft)">Cuéntanos si nos acompañas y cuál es tu apuesta.</p>
+  <form id="f" class="rv" novalidate>
+   <div class="f"><label for="nom">Tu nombre</label><input type="text" id="nom" autocomplete="name" placeholder="Nombre y apellido"></div>
+   <div class="f"><div class="lb">¿Asistirás?</div>
+    <div class="seg"><label><input type="radio" name="asis" id="asiSi" value="Sí asistiré" checked><span>Sí, ahí estaré</span></label><label><input type="radio" name="asis" id="asiNo" value="No podré asistir"><span>No podré</span></label></div></div>
+   <div class="f"><label for="cant">Número de personas</label><input type="number" id="cant" min="1" max="10" value="1" inputmode="numeric"></div>
+   <div class="f"><div class="lb">Tu apuesta</div>
+    <div class="seg"><label><input type="radio" name="ap" id="apN" value="Team Niña"><span>Niña</span></label><label><input type="radio" name="ap" id="apO" value="Team Niño"><span>Niño</span></label><label><input type="radio" name="ap" id="apR" value="Me reservo" checked><span>Me reservo</span></label></div></div>
+   <div class="f"><label for="msg">Mensaje para los papitos</label><textarea id="msg" placeholder="Escribe aquí tus buenos deseos"></textarea></div>
+   <p id="err" role="alert"></p>
+   <a class="btn dark" id="send" href="#" target="_blank" rel="noopener">Confirmar asistencia</a>
+   <div class="note" id="nota"></div>
+  </form>
+ </section>
+
+ <!-- ================= CIERRE ================= -->
+ <section id="fin">
+  <div class="cap rv" data-c="hasta"></div>
+  <h2 class="rv">Te esperamos</h2>
+  <div class="script rv">para descubrirlo juntos</div>
+  <svg class="rv" viewBox="0 0 100 120" width="70" style="margin:26px auto 0" aria-hidden="true"><use href="#bear" width="100" height="120" style="--bf:#b8875a;--bi:#e2c39c;--bs:#7a5434;--bw:#c9a467"/></svg>
+  <p class="rv" data-c="padres" style="font-size:24px;margin-top:10px"></p>
+ </section>
+ <div class="sample">Datos de muestra: se reemplazan por los del evento.</div>
+</main>
+
+<script>
+{
+/* ======= EDITA AQUÍ LOS DATOS DEL EVENTO ======= */
+const C = {
+  padres: "Cristian & Nairobi",
+  fecha: new Date(2027, 0, 24, 16, 30),   // año, mes (0=enero), día, hora, min
+  duracionHoras: 4,
+  lugar: "3963 W. Canyon Falls Dr.",
+  enLugar: "en Lehi",
+  zona: "Lehi, Utah",
+  direccion: "Lehi, UT 84043",
+  mapsQuery: "3963 W Canyon Falls Dr, Lehi, UT 84043",
+  zonaHoraria: "America/Denver",
+  whatsapp: "18017501131",
+  registro: "",                           // URL /exec del Apps Script de la hoja de confirmaciones                // número sin + ni espacios
+  regaloNina: "Si crees que soy niña, tráeme toallitas húmedas o útiles de aseo para bebé.",
+  regaloNino: "Si crees que soy niño, tráeme pañales (etapa 1 o 2).",
+  // Versión en inglés
+  enLugarEN: "in Lehi",
+  regaloNinaEN: "If you think I'm a girl, bring me baby wipes or baby toiletries.",
+  regaloNinoEN: "If you think I'm a boy, bring me diapers (size 1 or 2)."
+};
+/* =============================================== */
+
+const $ = id => document.getElementById(id);
+let lang = "es";
+const T = (es, en) => lang === "en" ? en : es;
+const meses = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const dias = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const f = C.fecha, p2 = n => String(n).padStart(2, "0");
+const textos = () => {
+  const en = lang === "en", h12 = f.getHours() % 12 || 12;
+  const hora = en ? `${h12}:${p2(f.getMinutes())} ${f.getHours() < 12 ? "AM" : "PM"}` : `${p2(f.getHours())}:${p2(f.getMinutes())} HRS`;
+  const dia = (en ? days : dias)[f.getDay()], mes = (en ? months : meses)[f.getMonth()];
+  return {
+    ...C,
+    enLugar: T(C.enLugar, C.enLugarEN), regaloNina: T(C.regaloNina, C.regaloNinaEN), regaloNino: T(C.regaloNino, C.regaloNinoEN),
+    fechaCorta: `${p2(f.getMonth()+1)} ${p2(f.getDate())} ${f.getFullYear()}`,
+    diaHora: `${dia} · ${hora}`, diaSemana: dia, dia: f.getDate(),
+    mesAnio: `${mes} ${f.getFullYear()}`, hora,
+    hasta: en ? `Until ${mes} ${f.getDate()}` : `Hasta el ${f.getDate()} de ${mes}`
+  };
+};
+const pintar = () => { const txt = textos(); document.querySelectorAll("[data-c]").forEach(el => el.textContent = txt[el.dataset.c] ?? ""); };
+pintar();
+
+/* Globos de los teams */
+const cluster = (g, tone) => {
+  const pos = [[18,28],[52,8],[86,24],[34,58],[70,52],[100,64]];
+  const fills = [g, "url(#nudeB)", g, "url(#creamB)", "url(#nudeB)", g];
+  return `<svg viewBox="0 0 150 200" aria-hidden="true">${pos.map(([x,y]) => `<path d="M${x+20} ${y+46}Q${(x+95)/2} ${(y+180)/2} 75 182" stroke="#b9ab9a" stroke-width=".7" fill="none"/>`).join("")}
+   ${pos.map(([x,y],i) => `<use href="#bal" x="${x}" y="${y}" width="40" height="62" style="--bf:${fills[i]};--bs:${tone};--hl:.45"/>`).join("")}
+   <path d="M75 182l-8-6v12zM75 182l8-6v12z" fill="${tone}" opacity=".7"/></svg>`;
+};
+$("clN").innerHTML = cluster("url(#pinkB)", "#b4766c");
+$("clO").innerHTML = cluster("url(#blueB)", "#6c8c9f");
+$("arch").innerHTML = Array.from({length: 15}, (_, i) => {
+  const a = Math.PI * i / 14, x = 150 - Math.cos(a) * 26, y = 132 - Math.sin(a) * 34;
+  return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${["#e8d5bb","#d9aaa2","#ffffff","#b2c5d0"][i % 4]}"/>`;
+}).join("");
+
+/* Abrir el sobre */
+const cover = $("cover");
+const abrir = () => {
+  if (cover.classList.contains("open")) return;
+  cover.classList.add("open");
+  music.start();
+  setTimeout(() => { cover.classList.add("gone"); document.body.classList.remove("locked"); $("music").classList.add("show"); $("langFix").classList.add("show"); }, 1500);
+  setTimeout(() => cover.remove(), 2200);
+};
+$("seal").addEventListener("click", abrir);
+$("openBtn").addEventListener("click", abrir);
+
+/* Música: cajita musical (Estrellita, dominio público).
+   Se genera como archivo WAV y se reproduce con <audio>, que suena también
+   con el iPhone en modo silencio (Web Audio no). */
+const music = (() => {
+  const sr = 22050, beat = .52;
+  const N = { C:523.25, D:587.33, E:659.25, F:698.46, G:783.99, A:880 };
+  const tune = "CCGGAAG-FFEEDDC-GGFFEED-GGFFEED-CCGGAAG-FFEEDDC-".split("");
+  const len = Math.round(tune.length * beat * sr), buf = new Float32Array(len);
+  const parts = [[1, .6, .7], [2.01, .2, .35], [3.98, .08, .18]];
+  tune.forEach((s, k) => {
+    if (s === "-") return;
+    const st = Math.round(k * beat * sr), w = 2 * Math.PI * N[s] / sr;
+    for (let n = 0; n < sr * 1.9; n++) {
+      const atk = Math.min(1, n / (sr * .006));
+      let v = 0;
+      for (const [m, a, d] of parts) v += a * Math.sin(w * m * n) * Math.exp(-n / (sr * d));
+      buf[(st + n) % len] += v * atk;
+    }
+  });
+  const d = Math.round(.32 * sr);
+  for (let i = 0; i < len * 2; i++) buf[i % len] += buf[(i - d + len) % len] * .28 * (i >= d ? 1 : 0) * (i < len ? 1 : .5);
+  let peak = 0; for (const x of buf) peak = Math.max(peak, Math.abs(x));
+  const wav = new DataView(new ArrayBuffer(44 + len * 2));
+  const str = (o, t) => [...t].forEach((c, i) => wav.setUint8(o + i, c.charCodeAt(0)));
+  str(0, "RIFF"); wav.setUint32(4, 36 + len * 2, true); str(8, "WAVEfmt ");
+  wav.setUint32(16, 16, true); wav.setUint16(20, 1, true); wav.setUint16(22, 1, true);
+  wav.setUint32(24, sr, true); wav.setUint32(28, sr * 2, true); wav.setUint16(32, 2, true); wav.setUint16(34, 16, true);
+  str(36, "data"); wav.setUint32(40, len * 2, true);
+  for (let i = 0; i < len; i++) wav.setInt16(44 + i * 2, Math.max(-1, Math.min(1, buf[i] / peak * .8)) * 32767, true);
+  const audio = new Audio(URL.createObjectURL(new Blob([wav], { type: "audio/wav" })));
+  audio.loop = true; audio.preload = "auto"; audio.volume = .8;
+  audio.setAttribute("playsinline", "");
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+  const btn = $("music");
+  const set = v => { btn.classList.toggle("on", v); btn.setAttribute("aria-pressed", v); };
+  audio.addEventListener("play", () => set(true));
+  audio.addEventListener("pause", () => set(false));
+  return {
+    start() { const pr = audio.play(); if (pr) pr.catch(() => set(false)); },
+    stop() { audio.pause(); },
+    toggle() { audio.paused ? this.start() : this.stop(); },
+    el: audio
+  };
+})();
+$("music").addEventListener("click", () => music.toggle());
+
+/* Teams */
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+const confetti = colors => {
+  for (let k = 0; k < 40; k++) {
+    const c = document.createElement("i");
+    c.className = "conf";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = colors[k % colors.length];
+    c.style.animationDuration = 2.2 + Math.random() * 2 + "s";
+    c.style.animationDelay = Math.random() * .5 + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+};
+let equipo = null;
+const msgTeam = () => { if (equipo) $("teamMsg").textContent = equipo === "nina" ? T("¡Eres Team Niña! Tu globo ya va volando.", "You're Team Girl! Your balloon is on its way up.") : T("¡Eres Team Niño! Tu globo ya va volando.", "You're Team Boy! Your balloon is on its way up."); };
+const elegir = (t, anim) => {
+  document.querySelectorAll(".team button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t));
+  $("gN").classList.toggle("hl", t === "nina"); $("gO").classList.toggle("hl", t === "nino");
+  equipo = t; msgTeam();
+  const r = t === "nina" ? "apN" : "apO"; $(r).checked = true; actualizarWA();
+  store.set("gr_team", t);
+  if (!anim || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const src = $(t === "nina" ? "clN" : "clO").getBoundingClientRect();
+  const fl = document.createElement("div");
+  fl.className = "flyer";
+  fl.style.left = src.left + src.width / 2 - 22 + "px"; fl.style.top = src.top + 10 + "px";
+  fl.innerHTML = `<svg viewBox="0 0 40 90"><use href="#bal" width="40" height="62" style="--bf:url(#${t === "nina" ? "pinkB" : "blueB"});--bs:${t === "nina" ? "#b4766c" : "#6c8c9f"};--hl:.5"/><path d="M20 46q-5 12 2 22t-2 22" stroke="#b9ab9a" fill="none"/></svg>`;
+  document.body.appendChild(fl); setTimeout(() => fl.remove(), 3800);
+  confetti(t === "nina" ? ["#d9aaa2","#f1dcd6","#c9a467","#e8d5bb"] : ["#b2c5d0","#e2eaef","#c9a467","#e8d5bb"]);
+};
+document.querySelectorAll(".team button").forEach(b => b.addEventListener("click", () => elegir(b.dataset.t, true)));
+
+/* Cuenta regresiva */
+const cd = () => {
+  let s = Math.max(0, Math.floor((C.fecha - new Date()) / 1000));
+  $("cdD").textContent = Math.floor(s / 86400); s %= 86400;
+  $("cdH").textContent = Math.floor(s / 3600); s %= 3600;
+  $("cdM").textContent = Math.floor(s / 60); $("cdS").textContent = s % 60;
+};
+cd(); setInterval(cd, 1000);
+
+/* Calendario y mapa */
+const gcal = d => `${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}T${p2(d.getHours())}${p2(d.getMinutes())}00`;
+const fin = new Date(+C.fecha + C.duracionHoras * 3600000);
+const calendario = () => $("cal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+  + "&text=" + encodeURIComponent(T("Revelación de sexo · ", "Gender reveal · ") + C.padres)
+  + "&dates=" + gcal(C.fecha) + "/" + gcal(fin)
+  + "&ctz=" + encodeURIComponent(C.zonaHoraria)
+  + "&location=" + encodeURIComponent(C.lugar + ", " + C.direccion);
+$("maps").href = $("mapCard").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(C.mapsQuery);
+$("waze").href = "https://waze.com/ul?navigate=yes&q=" + encodeURIComponent(C.mapsQuery);
+/* En un dominio propio (GitHub Pages) se muestra el mapa real de Google */
+if (!/claude\.ai$|claudeusercontent\.com$/.test(location.hostname) && location.protocol === "https:") {
+  const box = document.createElement("div");
+  box.className = "mapc rv in";
+  box.innerHTML = `<iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="border:0;width:100%;aspect-ratio:4/3;display:block"></iframe>`;
+  box.firstChild.src = "https://www.google.com/maps?q=" + encodeURIComponent(C.mapsQuery) + "&z=15&output=embed";
+  $("mapCard").replaceWith(box);
+}
+
+/* Confirmación por WhatsApp */
+calendario();
+const val = n => (document.querySelector(`input[name=${n}]:checked`) || {}).value || "";
+function actualizarWA() {
+  const EN = { "Sí asistiré": "Yes, I'll be there", "No podré asistir": "I can't make it", "Team Niña": "Team Girl", "Team Niño": "Team Boy", "Me reservo": "Keeping it secret" };
+  const tr = v => lang === "en" ? (EN[v] || v) : v, si = val("asis") === "Sí asistiré", ms = $("msg").value.trim();
+  const m = T(`¡Hola ${C.padres}! 🎈\nSoy ${$("nom").value.trim()}.\nAsistencia: ${val("asis")}`, `Hi ${C.padres}! 🎈\nI'm ${$("nom").value.trim()}.\nAttendance: ${tr(val("asis"))}`) +
+    (si ? T(` (${$("cant").value || 1} persona/s)`, ` (${$("cant").value || 1} guest/s)`) : "") +
+    T(`\nMi apuesta: ${val("ap")}`, `\nMy bet: ${tr(val("ap"))}`) + (ms ? T(`\nMensaje: ${ms}`, `\nMessage: ${ms}`) : "");
+  if (C.registro) {
+    const q = new URLSearchParams({ nombre: $("nom").value.trim(), asis: val("asis"), personas: $("cant").value || 1, apuesta: val("ap"), msg: $("msg").value.trim(), lang });
+    $("send").href = `${C.registro}?${q}`;
+  } else {
+    $("send").href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(m)}`;
+  }
+}
+const nota = () => $("nota").textContent = C.registro ? T("Tu confirmación quedará registrada y podrás avisar también por WhatsApp.", "Your RSVP will be saved, and you can also let us know on WhatsApp.") : T("Se abrirá WhatsApp con tu confirmación lista para enviar.", "WhatsApp will open with your RSVP ready to send.");
+nota();
+$("f").addEventListener("input", () => { actualizarWA(); $("err").textContent = ""; });
+$("f").addEventListener("submit", e => e.preventDefault());
+$("send").addEventListener("click", e => {
+  if (!$("nom").value.trim()) { e.preventDefault(); $("err").textContent = T("Escribe tu nombre para confirmar.", "Please type your name to confirm."); $("nom").focus(); }
+});
+actualizarWA();
+const prev = store.get("gr_team"); if (prev === "nina" || prev === "nino") elegir(prev, false);
+
+/* Idioma: español / inglés */
+const EN = {
+  "Una invitación": "An invitation", "para ti": "for you", "TOCA PARA ABRIR": "TAP TO OPEN", "MÚSICA": "MUSIC",
+  "Revelación de sexo": "Gender reveal", "¿Niño": "Boy", "o": "or", "Niña?": "Girl?",
+  "¡Hola! Soy yo": "Hi! It's me", "Mi primera película": "My first movie", "Así voy": "Watch me", "creciendo": "grow",
+  "¡Hola!": "Hello!", "Ese soy yo": "That's me",
+  "Queremos compartir esta hermosa espera contigo y que seas parte de uno de los momentos más especiales de nuestras vidas.": "We want to share this beautiful wait with you and have you be part of one of the most special moments of our lives.",
+  "¡Acompáñanos a descubrir la sorpresa!": "Join us to discover the surprise!",
+  "Haz tu apuesta": "Place your bet", "¿Tú qué crees?": "What do you think?", "Niña": "Girl", "Niño": "Boy",
+  "Team Niña": "Team Girl", "Team Niño": "Team Boy", "Toca tu team y suelta tu globo.": "Tap your team and release your balloon.",
+  "Tu regalo, según tu apuesta": "Your gift, based on your bet", "Ese día": "That day", "lo sabremos": "we'll find out",
+  "Faltan": "Time left", "DÍAS": "DAYS", "HORAS": "HOURS", "SEG": "SEC", "Guardar en mi calendario": "Save to my calendar",
+  "El lugar": "The place", "Nos vemos": "See you", "Ver en Google Maps": "View on Google Maps",
+  "Confirmación": "RSVP", "¿Vienes a": "Will you come", "descubrirlo?": "to find out?",
+  "Cuéntanos si nos acompañas y cuál es tu apuesta.": "Let us know if you're coming and what your bet is.",
+  "Tu nombre": "Your name", "¿Asistirás?": "Will you attend?", "Sí, ahí estaré": "Yes, I'll be there", "No podré": "I can't make it",
+  "Número de personas": "Number of guests", "Tu apuesta": "Your bet", "Me reservo": "Keep it secret",
+  "Mensaje para los papitos": "Message for the parents-to-be", "Confirmar asistencia": "Confirm attendance",
+  "Te esperamos": "We'll be waiting", "para descubrirlo juntos": "to find out together",
+  "Datos de muestra: se reemplazan por los del evento.": "Sample details: to be replaced with the event's.",
+  "Nombre y apellido": "First and last name", "Escribe aquí tus buenos deseos": "Write your good wishes here",
+  "Abrir invitación": "Open invitation", "Sobre de invitación": "Invitation envelope", "Ecografía del bebé": "Baby's ultrasound",
+  "Ecografía del bebé, otra vista": "Baby's ultrasound, another view", "Abrir la ubicación en Google Maps": "Open the location in Google Maps"
+};
+const nodos = [], attrs = [];
+const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest("script,style,[data-c],#teamMsg,#nota,#err,#langAsk,#langFix") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+for (let n; (n = tw.nextNode());) { const k = n.nodeValue.trim(); if (EN[k]) nodos.push([n, n.nodeValue, k]); }
+document.querySelectorAll("[placeholder],[aria-label],img[alt]").forEach(el => ["placeholder", "aria-label", "alt"].forEach(a => { const v = el.getAttribute(a); if (v && EN[v]) attrs.push([el, a, v]); }));
+const setLang = l => {
+  lang = l === "en" ? "en" : "es";
+  document.documentElement.lang = lang;
+  nodos.forEach(([n, o, k]) => n.nodeValue = lang === "en" ? o.replace(k, EN[k]) : o);
+  attrs.forEach(([el, a, v]) => el.setAttribute(a, lang === "en" ? EN[v] : v));
+  $("langAsk").innerHTML = lang === "en" ? "¿Hablas español? <b>Toca aquí</b>" : "Do you speak English? <b>Tap here</b>";
+  $("langAsk").lang = lang === "en" ? "es" : "en";
+  $("langFix").textContent = lang === "en" ? "ESPAÑOL" : "ENGLISH";
+  if (!equipo) $("teamMsg").textContent = T("Toca tu team y suelta tu globo.", "Tap your team and release your balloon.");
+  pintar(); msgTeam(); calendario(); nota(); actualizarWA(); $("err").textContent = "";
+  store.set("gr_lang", lang);
+};
+$("langAsk").addEventListener("click", () => setLang(lang === "en" ? "es" : "en"));
+$("langFix").addEventListener("click", () => setLang(lang === "en" ? "es" : "en"));
+setLang(location.hash === "#en" ? "en" : location.hash === "#es" ? "es" : store.get("gr_lang") || "es");
+
+/* Aparición al hacer scroll */
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: .15 });
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
