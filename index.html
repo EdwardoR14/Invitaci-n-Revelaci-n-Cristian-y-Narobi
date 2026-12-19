@@ -146,7 +146,7 @@ svg{display:block}
 form{text-align:left;margin-top:26px}
 .f{margin-bottom:18px}
 .f>label,.f>.lb{display:block;font:600 10px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
-input[type=text],input[type=number],textarea{width:100%;font:16px Montserrat,sans-serif;color:var(--ink);background:#fff;border:1px solid #ddd0bd;border-radius:10px;padding:12px 14px;min-height:46px}
+input[type=text],input[type=tel],input[type=number],textarea{width:100%;font:16px Montserrat,sans-serif;color:var(--ink);background:#fff;border:1px solid #ddd0bd;border-radius:10px;padding:12px 14px;min-height:46px}
 textarea{min-height:90px;resize:vertical}
 input:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
 .seg{display:flex;gap:8px;flex-wrap:wrap}
@@ -443,6 +443,7 @@ input:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparen
   <p class="rv sans" style="font-size:14px;color:var(--soft)">Cuéntanos si nos acompañas y cuál es tu apuesta.</p>
   <form id="f" class="rv" novalidate>
    <div class="f"><label for="nom">Tu nombre</label><input type="text" id="nom" autocomplete="name" placeholder="Nombre y apellido"></div>
+   <div class="f"><label for="tel">Tu número de teléfono</label><input type="tel" id="tel" autocomplete="tel" inputmode="tel" placeholder="(801) 555-1234"></div>
    <div class="f"><div class="lb">¿Asistirás?</div>
     <div class="seg"><label><input type="radio" name="asis" id="asiSi" value="Sí asistiré" checked><span>Sí, ahí estaré</span></label><label><input type="radio" name="asis" id="asiNo" value="No podré asistir"><span>No podré</span></label></div></div>
    <div class="f"><label for="cant">Número de personas</label><input type="number" id="cant" min="1" max="10" value="1" inputmode="numeric"></div>
@@ -654,11 +655,11 @@ const val = n => (document.querySelector(`input[name=${n}]:checked`) || {}).valu
 function actualizarWA() {
   const EN = { "Sí asistiré": "Yes, I'll be there", "No podré asistir": "I can't make it", "Team Niña": "Team Girl", "Team Niño": "Team Boy", "Me reservo": "Keeping it secret" };
   const tr = v => lang === "en" ? (EN[v] || v) : v, si = val("asis") === "Sí asistiré", ms = $("msg").value.trim();
-  const m = T(`¡Hola ${C.padres}! 🎈\nSoy ${$("nom").value.trim()}.\nAsistencia: ${val("asis")}`, `Hi ${C.padres}! 🎈\nI'm ${$("nom").value.trim()}.\nAttendance: ${tr(val("asis"))}`) +
+  const m = T(`¡Hola ${C.padres}! 🎈\nSoy ${$("nom").value.trim()}.\nTeléfono: ${$("tel").value.trim()}\nAsistencia: ${val("asis")}`, `Hi ${C.padres}! 🎈\nI'm ${$("nom").value.trim()}.\nPhone: ${$("tel").value.trim()}\nAttendance: ${tr(val("asis"))}`) +
     (si ? T(` (${$("cant").value || 1} persona/s)`, ` (${$("cant").value || 1} guest/s)`) : "") +
     T(`\nMi apuesta: ${val("ap")}`, `\nMy bet: ${tr(val("ap"))}`) + (ms ? T(`\nMensaje: ${ms}`, `\nMessage: ${ms}`) : "");
   if (C.registro) {
-    const q = new URLSearchParams({ nombre: $("nom").value.trim(), asis: val("asis"), personas: $("cant").value || 1, apuesta: val("ap"), msg: $("msg").value.trim(), lang });
+    const q = new URLSearchParams({ nombre: $("nom").value.trim(), tel: $("tel").value.trim(), asis: val("asis"), personas: $("cant").value || 1, apuesta: val("ap"), msg: $("msg").value.trim(), lang });
     $("send").href = `${C.registro}?${q}`;
   } else {
     $("send").href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(m)}`;
@@ -669,7 +670,8 @@ nota();
 $("f").addEventListener("input", () => { actualizarWA(); $("err").textContent = ""; });
 $("f").addEventListener("submit", e => e.preventDefault());
 $("send").addEventListener("click", e => {
-  if (!$("nom").value.trim()) { e.preventDefault(); $("err").textContent = T("Escribe tu nombre para confirmar.", "Please type your name to confirm."); $("nom").focus(); }
+  if (!$("nom").value.trim()) { e.preventDefault(); $("err").textContent = T("Escribe tu nombre para confirmar.", "Please type your name to confirm."); $("nom").focus(); return; }
+  if ($("tel").value.replace(/\D/g, "").length < 7) { e.preventDefault(); $("err").textContent = T("Escribe tu número de teléfono para confirmar.", "Please type your phone number to confirm."); $("tel").focus(); }
 });
 actualizarWA();
 const prev = store.get("gr_team"); if (prev === "nina" || prev === "nino") elegir(prev, false);
@@ -689,7 +691,7 @@ const EN = {
   "El lugar": "The place", "Nos vemos": "See you", "Ver en Google Maps": "View on Google Maps",
   "Confirmación": "RSVP", "¿Vienes a": "Will you come", "descubrirlo?": "to find out?",
   "Cuéntanos si nos acompañas y cuál es tu apuesta.": "Let us know if you're coming and what your bet is.",
-  "Tu nombre": "Your name", "¿Asistirás?": "Will you attend?", "Sí, ahí estaré": "Yes, I'll be there", "No podré": "I can't make it",
+  "Tu nombre": "Your name", "Tu número de teléfono": "Your phone number", "¿Asistirás?": "Will you attend?", "Sí, ahí estaré": "Yes, I'll be there", "No podré": "I can't make it",
   "Número de personas": "Number of guests", "Tu apuesta": "Your bet", "Me reservo": "Keep it secret",
   "Mensaje para los papitos": "Message for the parents-to-be", "Confirmar asistencia": "Confirm attendance",
   "Te esperamos": "We'll be waiting", "para descubrirlo juntos": "to find out together",
