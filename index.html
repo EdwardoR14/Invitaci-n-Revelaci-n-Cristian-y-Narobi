@@ -707,8 +707,8 @@ const setLang = l => {
   document.documentElement.lang = lang;
   nodos.forEach(([n, o, k]) => n.nodeValue = lang === "en" ? o.replace(k, EN[k]) : o);
   attrs.forEach(([el, a, v]) => el.setAttribute(a, lang === "en" ? EN[v] : v));
-  $("langAsk").innerHTML = lang === "en" ? "¿Hablas español? <b>Toca aquí</b>" : "Do you speak English? <b>Tap here</b>";
-  $("langAsk").lang = lang === "en" ? "es" : "en";
+  const ask = $("langAsk"); // desaparece al abrir el sobre
+  if (ask) { ask.innerHTML = lang === "en" ? "¿Hablas español? <b>Toca aquí</b>" : "Do you speak English? <b>Tap here</b>"; ask.lang = lang === "en" ? "es" : "en"; }
   $("langFix").textContent = lang === "en" ? "ESPAÑOL" : "ENGLISH";
   if (!equipo) $("teamMsg").textContent = T("Toca tu team y suelta tu globo.", "Tap your team and release your balloon.");
   pintar(); msgTeam(); calendario(); nota(); actualizarWA(); $("err").textContent = "";
